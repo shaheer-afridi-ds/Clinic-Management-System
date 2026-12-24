@@ -3,9 +3,26 @@
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:0E4C48,100:087E63&height=200&section=header&text=Ar%20Raheem%20Healthcare&fontSize=39&fontColor=FFFFFF&fontAlignY=35&animation=fadeIn&desc=Healthcare%20Management%20System&descSize=18&descAlignY=57" />
 
-### Integrated Healthcare Operations. One Platform.
+<div align="center">
 
-Patient Management · Diagnostics · Pharmacy · Billing · Finance
+<h3>
+  <span style="color:#55DFB3;">Integrated Healthcare Operations.</span>
+  <span style="color:#087E63;">One Platform.</span>
+</h3>
+
+<p>
+  <strong>Patient Management</strong>
+  <span style="color:#55DFB3;"> ◆ </span>
+  <strong>Diagnostics</strong>
+  <span style="color:#55DFB3;"> ◆ </span>
+  <strong>Pharmacy</strong>
+  <span style="color:#55DFB3;"> ◆ </span>
+  <strong>Billing</strong>
+  <span style="color:#55DFB3;"> ◆ </span>
+  <strong>Finance</strong>
+</p>
+
+</div>
 
 <br/>
 
@@ -134,15 +151,11 @@ The application uses a relational database structure consisting of **24 core tab
 - Row-level locking protects payment and inventory operations against conflicting concurrent writes.
 - Released diagnostic reports are preserved. Corrections create a new report version rather than modifying the released report.
 
-### Technical Documentation
+### Database Design
 
-| Document | Description |
-|---|---|
-| [ER Diagram](docs/ER_DIAGRAM.md) | Database entity relationships |
-| [Data Dictionary](docs/DATA_DICTIONARY.md) | Database tables and fields |
-| [SQL Schema](docs/schema.sql) | Database schema |
-| [Permissions](docs/PERMISSIONS.md) | Roles and access permissions |
-| [Setup Guide](docs/SETUP.md) | Database and application setup |
+The application uses a relational MySQL database with 24 core tables, alongside role management and audit-trail functionality.
+
+Database integrity is supported through constraints, report versioning, and row-level locking for sensitive payment and inventory operations.
 
 ---
 
