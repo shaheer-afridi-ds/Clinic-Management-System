@@ -1,269 +1,184 @@
+# Ar Raheem AURA — Healthcare Management System
 
-<div align="center">
+A local Flask + MySQL academic application for the University of Peshawar Database Systems project. Based on the five-page revised Ar Raheem Healthcare proposal. All **24** listed core entities are present (the request calls them 23 but enumerates 24). No real patient information is included. This is an academic demonstration, not a clinically validated or regulatory-certified system.
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:0E4C48,100:087E63&height=200&section=header&text=Ar%20Raheem%20Healthcare&fontSize=39&fontColor=FFFFFF&fontAlignY=35&animation=fadeIn&desc=Healthcare%20Management%20System&descSize=18&descAlignY=57" />
+**Launch Flask and visit http://127.0.0.1:5000. Do not open a template HTML file directly.** Flask renders the templates, handles sessions and connects them to the database.
 
-### Integrated Healthcare Operations. One Platform.
+## Project layout
 
-Patient Management · Diagnostics · Pharmacy · Billing · Finance
-
-<br/>
-
-<img src="https://img.shields.io/badge/Python-087E63?style=flat-square&logo=python&logoColor=white" />
-<img src="https://img.shields.io/badge/Flask-0E4C48?style=flat-square&logo=flask&logoColor=white" />
-<img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" />
-<img src="https://img.shields.io/badge/JavaScript-323330?style=flat-square&logo=javascript&logoColor=F7DF1E" />
-<img src="https://img.shields.io/badge/Tests-18%20Passed-087E63?style=flat-square" />
-
-<br/><br/>
-
-[Overview](#overview) · [Features](#core-features) · [Architecture](#database--architecture) · [Installation](#installation) · [Testing](#testing)
-
-</div>
-
----
-
-## Overview
-
-**Ar Raheem Healthcare Management System** is a web-based application developed for **Ar Raheem Healthcare** to centralize and streamline essential clinic operations.
-
-The system brings together patient registration, appointment scheduling, clinical visits, laboratory and ultrasound services, pharmacy inventory, billing, employee salaries, and expense management.
-
-Built with a **Python Flask backend, MySQL database, and JavaScript-powered frontend**, the application provides an integrated environment for managing day-to-day healthcare administration and operational workflows.
-
-## Application Preview
-
-### 1. Dashboard
-
-<div align="center">
-
-<img src="ScreenShots/dashboard.jfif" width="100%" alt="Ar Raheem Healthcare Dashboard" />
-
-<sub>Centralized dashboard presenting key operational information and activity across the healthcare system.</sub>
-
-</div>
-
-### 2. Application Interface
-
-<div align="center">
-
-<img src="ScreenShots/interface.jfif" width="100%" alt="Ar Raheem Healthcare Application Interface" />
-
-<sub>Application interface showcasing the system's healthcare management workflows.</sub>
-
-</div>
-
----
-
-## Core Features
-
-### Patient Management
-- Patient registration and record management.
-- Appointment scheduling.
-- Appointment clash detection.
-- Clinical visit management.
-
-### Laboratory & Ultrasound
-- Laboratory order management.
-- Ultrasound order management.
-- Specimen tracking.
-- Version-controlled diagnostic reports.
-- Printable diagnostic results.
-- Released reports are preserved; corrections create new report versions.
-
-### Pharmacy Management
-- Medicine and inventory management.
-- Batch-level stock tracking.
-- Expiry-date monitoring.
-- Low-stock alerts.
-- Pharmacy sales management.
-
-### Billing & Payments
-- Bill and invoice management.
-- Partial payment support.
-- Payment tracking.
-- Overpayment protection.
-
-### Financial Management
-- Employee salary management.
-- Monthly salary records.
-- Expense tracking.
-- Financial overview.
-
-### Security & Access Control
-- Eight application roles.
-- Role-based permissions.
-- CSRF protection.
-- Login lockout protection.
-- Audit trail.
-
----
-
-## Database & Architecture
-
-The application uses a relational **MySQL database** consisting of 24 core tables, alongside role management and audit-trail functionality.
-
-The database supports the system's major operational areas, including patient records, appointments, diagnostic services, pharmacy inventory, billing, and financial management.
-
-### Data Integrity & Consistency
-
-Several database-level and application-level controls help maintain reliable operational records:
-
-- Database constraints enforce one source per bill.
-- Duplicate salary records for the same employee and month are prevented.
-- Row-level locking protects payment and inventory operations against conflicting concurrent writes.
-- Released diagnostic reports are preserved, with corrections recorded as new versions.
-
-*The database entity-relationship diagram will be added in a future update.*
-
----
-
-## Technology Stack
-
-| Category | Technology |
-|---|---|
-| Backend | Python, Flask |
-| Database | MySQL |
-| Frontend | JavaScript, HTML, CSS |
-| ORM | SQLAlchemy |
-| Database Migrations | Flask-Migrate |
-| Testing | Pytest |
-| Test Database | SQLite |
-| Production Database | MySQL |
-
----
-
-## Installation
-
-### Prerequisites
-
-- Python 3.11 or 3.12
-- MySQL 8.0.16 or later
-- Git
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/shaheer-afridi-ds/clinic-management-system.git
-cd clinic-management-system
+```
+aura/
+  app/
+    __init__.py       Application factory and security configuration
+    models.py         24 core tables, roles, audit events, SQL constraints
+    services.py       Transactional workflows and locking
+    integrity.py      ORM immutability guards
+    validation.py     Form parsing and field errors
+    catalog.py        UI registry and role permission maps
+    routes.py         HTTP routes and permission enforcement
+    seed.py           Non-destructive, repeatable synthetic seed command
+    templates/        Jinja pages and print layouts
+    static/           Local CSS and JavaScript, no CDN requirement
+  migrations/         Frozen initial Alembic migration
+  tests/              Workflow, migration and MySQL concurrency tests
+  scripts/            Schema/documentation generator
+  docs/               SQL, dictionary, ER diagrams, permissions and demo
+  .env.example
+  requirements.txt
+  docker-compose.yml  Optional local MySQL service
 ```
 
-### 2. Create a Virtual Environment
+## Prerequisites
 
-**Windows**
+Python 3.11 or 3.12; MySQL **8.0.16 or later** (8.4 recommended; earlier MySQL 8 releases did not enforce CHECK constraints). MySQL must use InnoDB. Internet access is needed once to install Python packages. Subsequent UI use requires no external fonts or scripts.
 
-```bash
-python -m venv .venv
-.venv\Scripts\activate
+Install MySQL Server plus its command-line client using your normal OS installer. Alternatively, install Docker Desktop/Engine, add `MYSQL_ROOT_PASSWORD=<your-local-root-password>` to `.env`, and run `docker compose up -d mysql`. The Docker configuration creates the `aura` database/user; skip the SQL creation step for Docker. Never commit your .env.
+
+## Database creation (native MySQL)
+
+Open `mysql -u root -p` and enter:
+
+```sql
+CREATE DATABASE aura CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'aura'@'localhost' IDENTIFIED BY 'aura_local_password';
+GRANT ALL PRIVILEGES ON aura.* TO 'aura'@'localhost';
 ```
 
-**Linux / macOS**
+The password is a local example. Change it in both MySQL and DATABASE_URL if needed. URL-encode reserved password characters inside DATABASE_URL. For MySQL configured with a different hostname/account matching policy, create the corresponding host-specific user.
 
-```bash
-python -m venv .venv
-source .venv/bin/activate
+## Windows PowerShell
+
+Extract the ZIP, then open PowerShell in its `aura` folder:
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_hex(32))"
+notepad .env
 ```
 
-### 3. Install Dependencies
+Paste the generated value into SECRET_KEY. Confirm DATABASE_URL, set DEMO_MODE=1 and DEMO_PASSWORD=Demo-Aura-2026! for the documented demo credentials. Then:
 
-```bash
-pip install -r requirements.txt
+```powershell
+.\.venv\Scripts\python.exe -m flask --app app:create_app db upgrade
+.\.venv\Scripts\python.exe -m flask --app app:create_app seed
+.\.venv\Scripts\python.exe -m flask --app app:create_app run --host 127.0.0.1 --port 5000
 ```
 
-### 4. Configure Environment Variables
+Using the venv Python directly avoids PowerShell activation-policy issues. Keep this terminal running. Open **http://127.0.0.1:5000**.
 
-**Windows**
+## macOS / Linux
 
-```bash
-copy .env.example .env
-```
-
-**Linux / macOS**
+From the extracted `aura` directory:
 
 ```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
 cp .env.example .env
+.venv/bin/python -c 'import secrets; print(secrets.token_hex(32))'
 ```
 
-Configure the required environment variables in `.env`:
-
-```env
-SECRET_KEY=your-secret-key
-DATABASE_URL=your-mysql-database-url
-DEMO_PASSWORD=your-demo-password
-```
-
-Use your own secure secret key, database credentials, and administrator password.
-
-### 5. Initialize the Database
-
-Create and configure the MySQL database, then run the database migrations:
+Edit `.env` with your editor; replace SECRET_KEY and confirm the database connection. Then:
 
 ```bash
-flask --app app:create_app db upgrade
+.venv/bin/python -m flask --app app:create_app db upgrade
+.venv/bin/python -m flask --app app:create_app seed
+.venv/bin/python -m flask --app app:create_app run --host 127.0.0.1 --port 5000
 ```
 
-### 6. Seed Initial Data
+Visit **http://127.0.0.1:5000**. Stop with Ctrl+C. Do not expose Flask's development server publicly.
+
+## Demo credentials and dataset
+
+With the example DEMO_PASSWORD, every demonstration account uses **Demo-Aura-2026!**. Usernames: **admin**, reception, doctor, pharmacist, lab, verifier, ultrasound, accountant, staff9, staff10, staff11, staff12. Change DEMO_PASSWORD before the first seed to choose a different password. Changing the variable later does not silently reset existing passwords: use Administration as admin.
+
+Seed data: 40 patients, 6 doctors, 12 employees/accounts, 50 appointments, 35 visits, 25 medicines, 50 batches, 12 posted sales, 10 tests with 20 parameters, 10 lab orders with accepted/rejected specimens, draft/verified/released/amended lab reports, 5 ultrasound orders, 62 bills, full/partial payments, 12 salary payments, 4 paid expenses. Record numbers and quantities are deterministic; dates are relative to the seed day and password hashes use random salts. `seed` skips if accounts exist. It never clears an existing database. Use a separate newly created database when you need a fresh demo.
+
+## Integrity and architecture
+
+- MySQL runs at READ COMMITTED via SQLAlchemy. Each payment locks its bill with SELECT FOR UPDATE before reading SUM(payments). All stock writers lock the batch; sales lock multiple batches in ascending ID order. READ COMMITTED prevents an earlier session/auth read from retaining an outdated aggregate snapshot.
+- Services do not commit individually. A route commits the complete operation or rolls back on validation/constraint failure. A pharmacy sale, items, stock deductions and bill share one transaction.
+- Unique request tokens make retries idempotent. Sale-item stock reductions are protected by a unique sale_item_id. Stock is always SUM(quantity_change); no editable stock balance column exists.
+- Exactly one nullable source FK must be set on a Bill, enforced by CHECK. Each source can be billed only once. Payments must be positive; service logic checks remaining balance under lock.
+- Decimal monetary values map to DECIMAL(12,2). PKR is used throughout. Browser totals are previews; server calculations are authoritative.
+- All DATETIME values are stored as naive UTC. Display/input converts through Asia/Karachi. DATE fields (birth date, expiry, salary period) are calendar dates, not UTC instants.
+- A lab result's parameter must belong to the order's test; an optional specimen must belong to that order and be accepted. Report verification requires every active parameter. Units/reference ranges are copied into result rows. Amendment creates a new draft and copies prior results. Previous released versions remain unchanged. Version 2+ becomes `amended` only on release; it separately passes through draft and verified.
+- Financial and stock rows are immutable through the application. Bill voiding is restricted to unpaid bills. Salary month is unique per employee. Expenses are already-paid non-salary costs. No refund, return, accrual accounting, profit reporting or PACS is claimed.
+- CSRF protects POSTs. Passwords use Werkzeug's salted hash. Five failed logins lock the account for 15 minutes. Flask-Login session protection is enabled. Set SESSION_COOKIE_SECURE=1 only when serving over HTTPS; keep 0 for local HTTP.
+- Report attachments are private, randomized filenames; PDF/PNG/JPEG signatures and a 5 MB limit are checked. Files download as attachments after permission checks. This is basic upload validation, not malware scanning.
+- Role and user_roles implement multiple roles per account. AuditEvent gives durable actor/action/entity references. Read docs/PERMISSIONS.md for exact scope.
+
+Do not write directly to tables using a privileged SQL account during the demonstration: cross-record workflow rules reside in transaction services, while SQL enforces foreign keys, arithmetic, uniqueness and local checks. Migration privileges are intentionally broad for local setup; production privilege separation is outside this academic delivery.
+
+## Tests
 
 ```bash
-flask --app app:create_app seed
+python -m pytest -q
 ```
 
-### 7. Run the Application
+Use the venv executable instead of `python` if the environment is not activated. By default the tests use disposable SQLite databases for portable application/constraint checks, **not evidence of MySQL locking correctness**.
+
+For MySQL integration, create a disposable database named **aura_test**, grant the test user privileges on it, then set:
+
+```powershell
+$env:TEST_DATABASE_URL='mysql+pymysql://aura:aura_local_password@127.0.0.1:3306/aura_test'
+.\.venv\Scripts\python.exe -m pytest -q
+```
 
 ```bash
-flask --app app:create_app run
+TEST_DATABASE_URL='mysql+pymysql://aura:aura_local_password@127.0.0.1:3306/aura_test' .venv/bin/python -m pytest -q
 ```
 
-Open the application in your browser:
+**The MySQL test fixture drops and recreates tables in aura_test. Never point it at useful data.** A guard rejects other database names. MySQL tests run concurrent payment and sale threads using independent connections.
 
-`http://127.0.0.1:5000`
+Also verify the migration on a separate fresh MySQL database with `flask db upgrade` and `flask seed`.
 
-Sign in using the initial administrator account and the configured `DEMO_PASSWORD`.
+## Backup and restore
 
----
+Stop application writes while copying files and dumping the database so attachments and SQL refer to the same point in time. Backups contain sensitive data if real data is entered; this demo should use synthetic records only.
 
-## Testing
+Native client, cross-platform (use `--result-file` instead of shell redirection, which avoids PowerShell encoding issues):
 
-The project includes automated tests covering core application functionality and database behavior.
-
-### Current Test Results
-
-<div align="center">
-
-<img src="https://img.shields.io/badge/SQLite_Tests-18_Passed-087E63?style=for-the-badge&labelColor=0D1117" />
-<img src="https://img.shields.io/badge/MySQL_Tests-2_Skipped-0E4C48?style=for-the-badge&labelColor=0D1117" />
-
-</div>
-
-- **18 tests passed** using SQLite.
-- **2 MySQL concurrency tests skipped** unless a dedicated MySQL test database is configured.
-
-Run the test suite:
-
-```bash
-pytest
+```text
+mysqldump -u aura -p --single-transaction --no-tablespaces --set-gtid-purged=OFF --default-character-set=utf8mb4 --result-file=aura_backup.sql aura
 ```
 
-The skipped MySQL tests require a separately configured MySQL test database.
+Copy `instance/private_uploads/` (or UPLOAD_FOLDER) alongside the SQL backup. Keep your secret/configuration separately. For a test restore, create `aura_restore` and grant a restore user access. Open MySQL:
 
----
+```text
+mysql -u root -p aura_restore
+```
 
-## Development Notes
+Then at the mysql prompt (use a forward-slash absolute path on Windows):
 
-- The project uses synthetic data for development and testing. It does not contain actual patient records.
-- The JavaScript frontend was developed with AI assistance.
-- The system has not undergone independent clinical validation or a formal security audit.
+```sql
+SOURCE /absolute/path/aura_backup.sql;
+SHOW TABLES;
+SELECT COUNT(*) FROM patient;
+SELECT COUNT(*) FROM bill;
+SELECT SUM(amount) FROM payment;
+```
 
----
+Point a separate app configuration to aura_restore, restore its private_uploads directory, sign in and verify a bill and attachment. Retain the original database until the restore is verified. The dump includes alembic_version; do not re-run the initial migration over already-restored tables. Backup/restore commands were documented, but could not be executed here without MySQL.
 
-<div align="center">
+## Troubleshooting
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:087E63,50:0E4C48,100:0D1117&height=130&section=footer" />
+- **Access denied / connection refused:** start MySQL, verify host/port, user/password and account host. Confirm the database exists. Docker: `docker compose ps`, then check its logs. Do not substitute a browser URL for DATABASE_URL.
+- **Missing configuration:** run from the aura folder and create `.env` from `.env.example`. Both SECRET_KEY and DATABASE_URL are required. A startup error is deliberate when these are absent.
+- **Unknown table / missing migration:** run `python -m flask --app app:create_app db upgrade` before seed or login.
+- **Login keeps redirecting:** confirm seed ran and use the selected DEMO_PASSWORD; allow cookies; keep SECRET_KEY unchanged between launches. For local HTTP use SESSION_COOKIE_SECURE=0. Five failed attempts require a 15-minute wait.
+- **Blank page / “sign in first”:** visit the Flask server at http://127.0.0.1:5000, not a file:// template. Unauthenticated page requests redirect to the actual login page. API calls return JSON 401. Check the Flask terminal if an error page appears.
+- **CSRF expired:** reload the form and submit again. Do not disable CSRF as a fix.
+- **Port occupied:** add `--port 5001` and open http://127.0.0.1:5001.
+- **Invalid selection:** referenced records must exist; inactive medicines/doctors cannot be used in supported workflows.
+- **Database rule conflict:** a unique record already exists, salary month is already paid, or the request violates a constraint. No partial transaction is committed.
+- **No timezone database on Windows:** install requirements, which include tzdata.
 
-### Ar Raheem Healthcare Management System
+## Included technical documents
 
-**Integrated workflows. Centralized operations. Better organization.**
-
-<sub>Developed for Ar Raheem Healthcare</sub>
-
-</div>
+- docs/DATA_DICTIONARY.md: every column, type, nullability, key/reference.
+- docs/schema.sql: readable MySQL DDL generated from model metadata.
+- docs/ER_DIAGRAM.md: Mermaid diagrams covering every declared foreign key.
+- docs/PERMISSIONS.md: role matrix and special workflow permissions.
+- docs/DEMO.md: connected demonstration script.
