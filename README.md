@@ -34,14 +34,14 @@ Built with a **Python Flask backend, MySQL database, and JavaScript-powered fron
 ### 01. Dashboard
 
 <div align="center">
-<img src="screenshots/dashboard.jfif" width="100%" alt="Ar Raheem Healthcare Dashboard"/>
+<img src="ScreenShots/dashboard.jfif" width="100%" alt="Ar Raheem Healthcare Dashboard"/>
 <p><sub>Centralized operational dashboard displaying patient activity, appointments, revenue, diagnostic services, pharmacy sales, and departmental performance.</sub></p>
 </div>
 
 ### 02. Application Interface
 
 <div align="center">
-<img src="screenshots/interface.jfif" width="100%" alt="Ar Raheem Healthcare Application Interface"/>
+<img src="ScreenShots/interface.jfif" width="100%" alt="Ar Raheem Healthcare Application Interface"/>
 <p><sub>Application interface showcasing the platform's healthcare management workflows.</sub></p>
 </div>
 
