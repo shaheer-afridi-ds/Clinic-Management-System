@@ -1,7 +1,7 @@
 
 <div align="center">
 
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:0E4C48,100:087E63&height=190&section=header&text=Ar%20Raheem%20Healthcare&fontSize=39&fontColor=FFFFFF&fontAlignY=38&animation=fadeIn&desc=Healthcare%20Management%20System&descSize=17&descAlignY=58" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:0E4C48,100:087E63&height=200&section=header&text=Ar%20Raheem%20Healthcare&fontSize=39&fontColor=FFFFFF&fontAlignY=35&animation=fadeIn&desc=Healthcare%20Management%20System&descSize=18&descAlignY=57" />
 
 ### Integrated Healthcare Operations. One Platform.
 
@@ -37,7 +37,7 @@ Built with a **Python Flask backend, MySQL database, and JavaScript-powered fron
 
 <div align="center">
 
-<img src="ScreenShots/dashboard" width="100%" alt="Ar Raheem Healthcare Dashboard" />
+<img src="ScreenShots/dashboard.jfif" width="100%" alt="Ar Raheem Healthcare Dashboard" />
 
 <sub>Centralized dashboard presenting key operational information and activity across the healthcare system.</sub>
 
@@ -47,7 +47,7 @@ Built with a **Python Flask backend, MySQL database, and JavaScript-powered fron
 
 <div align="center">
 
-<img src="ScreenShots/interface" width="100%" alt="Ar Raheem Healthcare Application Interface" />
+<img src="ScreenShots/interface.jfif" width="100%" alt="Ar Raheem Healthcare Application Interface" />
 
 <sub>Application interface showcasing the system's healthcare management workflows.</sub>
 
