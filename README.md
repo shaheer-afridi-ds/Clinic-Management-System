@@ -3,19 +3,13 @@
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:0E4C48,100:087E63&height=200&section=header&text=Ar%20Raheem%20Healthcare&fontSize=39&fontColor=FFFFFF&fontAlignY=35&animation=fadeIn&desc=Healthcare%20Management%20System&descSize=18&descAlignY=57" />
 
-<br/>
-
 ### Integrated Healthcare Operations. One Platform.
 
 Patient Management · Diagnostics · Pharmacy · Billing · Finance
 
 <br/>
 
-<img src="https://img.shields.io/badge/Python-0D1117?style=for-the-badge&logo=python&logoColor=55DFB3" />
-<img src="https://img.shields.io/badge/Flask-0D1117?style=for-the-badge&logo=flask&logoColor=55DFB3" />
-<img src="https://img.shields.io/badge/MySQL-0D1117?style=for-the-badge&logo=mysql&logoColor=55DFB3" />
-<img src="https://img.shields.io/badge/JavaScript-0D1117?style=for-the-badge&logo=javascript&logoColor=55DFB3" />
-<img src="https://img.shields.io/badge/Tests-18%20Passed-087E63?style=for-the-badge&labelColor=0D1117" />
+<img src="https://img.shields.io/badge/Python-0D1117?style=for-the-badge&logo=python&logoColor=55DFB3" /> <img src="https://img.shields.io/badge/Flask-0D1117?style=for-the-badge&logo=flask&logoColor=55DFB3" /> <img src="https://img.shields.io/badge/MySQL-0D1117?style=for-the-badge&logo=mysql&logoColor=55DFB3" /> <img src="https://img.shields.io/badge/JavaScript-0D1117?style=for-the-badge&logo=javascript&logoColor=55DFB3" /> <img src="https://img.shields.io/badge/Tests-18%20Passed-087E63?style=for-the-badge&labelColor=0D1117" />
 
 <br/><br/>
 
@@ -40,14 +34,14 @@ Built with a **Python Flask backend, MySQL database, and JavaScript-powered fron
 ### 01. Dashboard
 
 <div align="center">
-<img src="screenshots/dashboard.jfif" width="100%" alt="Ar Raheem Healthcare Dashboard"/>
+<img src="screenshots/dashboard" width="100%" alt="Ar Raheem Healthcare Dashboard"/>
 <p><sub>Centralized operational dashboard displaying patient activity, appointments, revenue, diagnostic services, pharmacy sales, and departmental performance.</sub></p>
 </div>
 
 ### 02. Application Interface
 
 <div align="center">
-<img src="screenshots/interface.jfif" width="100%" alt="Ar Raheem Healthcare Application Interface"/>
+<img src="screenshots/interface" width="100%" alt="Ar Raheem Healthcare Application Interface"/>
 <p><sub>Application interface showcasing the platform's healthcare management workflows.</sub></p>
 </div>
 
@@ -60,6 +54,7 @@ Built with a **Python Flask backend, MySQL database, and JavaScript-powered fron
 <td width="50%" valign="top">
 
 ### Patient Management
+
 - Patient registration and records
 - Appointment scheduling
 - Appointment clash detection
@@ -69,6 +64,7 @@ Built with a **Python Flask backend, MySQL database, and JavaScript-powered fron
 <td width="50%" valign="top">
 
 ### Diagnostics
+
 - Laboratory order management
 - Ultrasound order management
 - Specimen tracking
@@ -81,6 +77,7 @@ Built with a **Python Flask backend, MySQL database, and JavaScript-powered fron
 <td width="50%" valign="top">
 
 ### Pharmacy
+
 - Medicine inventory
 - Batch-level stock tracking
 - Expiry-date monitoring
@@ -91,6 +88,7 @@ Built with a **Python Flask backend, MySQL database, and JavaScript-powered fron
 <td width="50%" valign="top">
 
 ### Billing & Payments
+
 - Bill and invoice management
 - Partial payment support
 - Payment tracking
@@ -102,6 +100,7 @@ Built with a **Python Flask backend, MySQL database, and JavaScript-powered fron
 <td width="50%" valign="top">
 
 ### Financial Management
+
 - Employee salary management
 - Monthly salary records
 - Expense tracking
@@ -111,6 +110,7 @@ Built with a **Python Flask backend, MySQL database, and JavaScript-powered fron
 <td width="50%" valign="top">
 
 ### Security & Access Control
+
 - Eight application roles
 - Role-based permissions
 - CSRF protection
