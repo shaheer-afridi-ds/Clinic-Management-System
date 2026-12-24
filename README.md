@@ -1,3 +1,5 @@
+
+
 \<div align="center">
 
 \<img width="100%" src="[https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:0E4C48,100:087E63&height=200&section=header&text=Ar%20Raheem%20Healthcare&fontSize=39&fontColor=FFFFFF&fontAlignY=35&animation=fadeIn&desc=Healthcare%20Management%20System&descSize=18&descAlignY=57](https://capsule-render.vercel.app/api?type=waving\&color=0:0D1117,50:0E4C48,100:087E63\&height=200\&section=header\&text=Ar%20Raheem%20Healthcare\&fontSize=39\&fontColor=FFFFFF\&fontAlignY=35\&animation=fadeIn\&desc=Healthcare%20Management%20System\&descSize=18\&descAlignY=57)" />
@@ -18,10 +20,10 @@ Patient Management · Diagnostics · Pharmacy · Billing · Finance
 
 \<br/>\<br/>
 
-[Overview](#-overview)   •  
-[Features](#-core-features)   •  
-[Architecture](#-database--architecture)   •  
-[Installation](#-installation)   •  
+[Overview](#-overview) •
+[Features](#-core-features) •
+[Architecture](#-database--architecture) •
+[Installation](#-installation) •
 [Testing](#-testing)
 
 \</div>
@@ -121,7 +123,8 @@ Built with a **Python Flask backend, MySQL database, and JavaScript-powered fron
 - Expense tracking
 - Financial overview
 
-\</td> \<td width="50%" valign="top">
+\</td>
+\<td width="50%" valign="top">
 
 ### 🔐 Security & Access Control
 
@@ -131,7 +134,9 @@ Built with a **Python Flask backend, MySQL database, and JavaScript-powered fron
 - Login lockout protection
 - Audit trail
 
-\</td> \</tr> \</table>
+\</td>
+\</tr>
+\</table>
 
 ---
 
@@ -160,10 +165,8 @@ The application uses a relational database structure consisting of **24 core tab
 
 ## 🛠️ Technology Stack
 
-\<div align="center">
-
 | Layer               | Technology            |
-| :------------------ | :-------------------- |
+| ------------------- | --------------------- |
 | Backend             | Python, Flask         |
 | Database            | MySQL                 |
 | Frontend            | JavaScript, HTML, CSS |
@@ -171,8 +174,6 @@ The application uses a relational database structure consisting of **24 core tab
 | Database Migrations | Flask-Migrate         |
 | Testing             | Pytest                |
 | Database Testing    | SQLite, MySQL         |
-
-\</div>
 
 ---
 
@@ -275,8 +276,7 @@ The project includes automated tests covering core application functionality.
 
 \<div align="center">
 
-\<img src="[https://img.shields.io/badge/SQLite_Tests-18_Passed-087E63?style=for-the-badge&labelColor=0D1117](https://img.shields.io/badge/SQLite_Tests-18_Passed-087E63?style=for-the-badge\&labelColor=0D1117)" />
-\<img src="[https://img.shields.io/badge/MySQL_Tests-2_Skipped-0E4C48?style=for-the-badge&labelColor=0D1117](https://img.shields.io/badge/MySQL_Tests-2_Skipped-0E4C48?style=for-the-badge\&labelColor=0D1117)" />
+\<img src="[https://img.shields.io/badge/SQLite_Tests-18_Passed-087E63?style=for-the-badge&labelColor=0D1117](https://img.shields.io/badge/SQLite_Tests-18_Passed-087E63?style=for-the-badge\&labelColor=0D1117)" /> \<img src="[https://img.shields.io/badge/MySQL_Tests-2_Skipped-0E4C48?style=for-the-badge&labelColor=0D1117](https://img.shields.io/badge/MySQL_Tests-2_Skipped-0E4C48?style=for-the-badge\&labelColor=0D1117)" />
 
 \</div>
 
