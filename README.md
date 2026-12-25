@@ -1,23 +1,26 @@
-
 <div align="center">
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0D1117,50:0E4C48,100:087E63&height=190&section=header&text=Ar%20Raheem%20Healthcare&fontSize=39&fontColor=FFFFFF&fontAlignY=38&animation=fadeIn&desc=Healthcare%20Management%20System&descSize=17&descAlignY=58" />
 
 ### Integrated Healthcare Operations. One Platform.
 
-Patient Management · Diagnostics · Pharmacy · Billing · Finance
-
-<br/>
-
-<img src="https://img.shields.io/badge/Python-087E63?style=flat-square&logo=python&logoColor=white" />
-<img src="https://img.shields.io/badge/Flask-0E4C48?style=flat-square&logo=flask&logoColor=white" />
-<img src="https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white" />
-<img src="https://img.shields.io/badge/JavaScript-323330?style=flat-square&logo=javascript&logoColor=F7DF1E" />
-<img src="https://img.shields.io/badge/Tests-18%20Passed-087E63?style=flat-square" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=3000&pause=800&color=10B981&center=true&vCenter=true&width=600&lines=Patient+Management;Lab+%26+Ultrasound+Reports;Pharmacy+%26+Inventory;Billing+%26+Finance" alt="Patient management, diagnostics, pharmacy and billing" />
 
 <br/><br/>
 
-[Overview](#overview) · [Features](#core-features) · [Architecture](#database--architecture) · [Installation](#installation) · [Testing](#testing)
+<img src="https://img.shields.io/badge/PYTHON-3776AB?style=for-the-badge&logo=python&logoColor=FFD43B" />
+<img src="https://img.shields.io/badge/FLASK-000000?style=for-the-badge&logo=flask&logoColor=white" />
+<img src="https://img.shields.io/badge/MYSQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
+<img src="https://img.shields.io/badge/JAVASCRIPT-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
+<img src="https://img.shields.io/badge/18-Tests_Passed-10B981?style=for-the-badge&labelColor=0D1117" />
+
+<br/><br/>
+
+<a href="#overview"><img src="https://img.shields.io/badge/📖_Overview-0D1117?style=for-the-badge" alt="Overview" /></a>
+<a href="#core-features"><img src="https://img.shields.io/badge/✨_Features-0E4C48?style=for-the-badge" alt="Features" /></a>
+<a href="#database--architecture"><img src="https://img.shields.io/badge/🗄️_Database-087E63?style=for-the-badge" alt="Database" /></a>
+<a href="#installation"><img src="https://img.shields.io/badge/🚀_Install-0E4C48?style=for-the-badge" alt="Installation" /></a>
+<a href="#testing"><img src="https://img.shields.io/badge/🧪_Testing-0D1117?style=for-the-badge" alt="Testing" /></a>
 
 </div>
 
@@ -114,7 +117,15 @@ Several database-level and application-level controls help maintain reliable ope
 - Row-level locking protects payment and inventory operations against conflicting concurrent writes.
 - Released diagnostic reports are preserved, with corrections recorded as new versions.
 
-*The database entity-relationship diagram will be added in a future update.*
+### Database Schema
+
+<div align="center">
+
+<img src="ScreenShots/schema-diagram.jfif" width="100%" alt="Database schema of the Ar Raheem Healthcare Management System" />
+
+<sub>Tables, columns and relationships. Click the image to view it larger.</sub>
+
+</div>
 
 ---
 
